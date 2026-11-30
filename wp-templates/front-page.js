@@ -8,7 +8,7 @@ import { Seo } from '@/components/Seo';
 
 export default function Component({ loading, data }) {
     if (loading) {
-        return <Loading text="THINKING" />;
+        return <Loading>THINKING</Loading>;
     }
 
     const { generalSettings, headerMenuItems, page, footerSidebar } = data;

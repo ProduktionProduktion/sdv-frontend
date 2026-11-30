@@ -58,7 +58,7 @@ export const RouteProgress = () => {
 
             shown = false;
             setState('done');
-            doneTimer = setTimeout(() => setState('idle'), 300);
+            doneTimer = setTimeout(() => setState('idle'), 400); // outlasts the 0.15s + 0.2s fade-out
         };
 
         document.addEventListener('click', onClick, true);
@@ -77,5 +77,8 @@ export const RouteProgress = () => {
         };
     }, [router]);
 
-    return <Loading data-state={state} role="progressbar" aria-hidden={state !== 'loading'} />;
+    // Not rendered while idle, so the text never ends up in server-rendered HTML.
+    if (state === 'idle') return null;
+
+    return <Loading data-state={state} role="progressbar" />;
 };

@@ -8,14 +8,14 @@ import { MediaFigure } from '@/components/MediaFigure';
 import { MediaFragment } from '@/fragments/Media';
 import { Sidebar } from '@/components/Sidebar';
 import { Loading } from '@/components/Loading';
-import { Seo } from '@/components/Seo';
-import { measureHeight } from '@/helpers';
+import { Seo, SEO_ORG_ID } from '@/components/Seo';
+import { decodeHTMLEntities, measureHeight } from '@/helpers';
 
 export default function Component({ loading, data }) {
     const { pending } = useLinkStatus();
 
     if (loading || pending) {
-        return <Loading text="THINKING" />;
+        return <Loading>THINKING</Loading>;
     }
 
     const { headerMenuItems, workPost, footerSidebar, generalSettings } = data;
@@ -28,7 +28,19 @@ export default function Component({ loading, data }) {
 
     return (
         <>
-            <Seo node={workPost} settings={data} viewTitle={title} parentTitle="Arbete" type="article" />
+            <Seo
+                node={workPost}
+                settings={data}
+                viewTitle={title}
+                parentTitle="Arbete"
+                type="article"
+                jsonLd={{
+                    '@type': 'CreativeWork',
+                    name: decodeHTMLEntities(title),
+                    creator: { '@id': SEO_ORG_ID },
+                    ...(imageNodes[0]?.sourceUrl && { image: imageNodes[0].sourceUrl }),
+                }}
+            />
             <Header menuItems={headerMenuItems?.nodes} siteTitle={siteTitle} siteDescription={siteDescription} />
             <main className={`document-content ${styles.work}`}>
                 <article className="grid">

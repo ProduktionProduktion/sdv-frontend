@@ -1,1 +1,9 @@
-/* :global(.m-heading) {} */
+:global(.m-heading) {
+    &.-center {
+        text-align: center;
+    }
+
+    &.-right {
+        text-align: right;
+    }
+}

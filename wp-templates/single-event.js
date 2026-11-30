@@ -11,7 +11,7 @@ export default function Component({ loading, data }) {
     const { pending } = useLinkStatus();
 
     if (loading || pending) {
-        return <Loading text="THINKING" />;
+        return <Loading>THINKING</Loading>;
     }
 
     const { eventPost, headerMenuItems, footerSidebar, generalSettings } = data;
