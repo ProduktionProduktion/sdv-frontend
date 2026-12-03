@@ -232,3 +232,20 @@ main.document-content {
 .m:not(:is(.m-section .m:not(.m-section))) {
     padding-inline: var(--grid-padding-x);
 }
+
+/* Text alignment of core text blocks (typography.textAlign support) */
+.has-text-align-left {
+    text-align: left;
+}
+
+.has-text-align-center {
+    text-align: center;
+}
+
+.has-text-align-right {
+    text-align: right;
+}
+
+.has-text-align-justify {
+    text-align: justify;
+}

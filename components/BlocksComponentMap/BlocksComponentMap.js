@@ -61,7 +61,13 @@ export const blockRenderer = (
             layoutOptions,
             isChild,
             ...blockProps,
-            innerHtml: coreChildren.length ? coreChildren.map((child) => child.renderedHtml ?? '').join('') : null,
+            innerHtml: coreChildren.length
+                ? coreChildren
+                      .map((child) => child.renderedHtml ?? '')
+                      // Skip empty blocks, e.g. the starting paragraph left in a block that only has legacy content
+                      .filter((html) => html.replace(/<[^>]*>|&nbsp;|\s/g, ''))
+                      .join('')
+                : null,
             children: children.map((child, childIndex) =>
                 blockRenderer(child, childIndex, true, `${keyPrefix}${ComponentName}-`, newRenderedIds),
             ),
