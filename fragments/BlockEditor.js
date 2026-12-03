@@ -18,6 +18,15 @@ const blockSelections = blocks
   )
 .join('');
 
+// Core text blocks live inside the Text module (backend Init::TEXT_BLOCKS) and are rendered as HTML.
+// core/list-item is left out: its HTML is part of the parent list's renderedHtml.
+const coreTextSelections = ['CoreParagraph', 'CoreHeading', 'CoreList', 'CoreQuote']
+  .map((type) => `
+      ... on ${type} {
+        renderedHtml
+      }`)
+  .join('');
+
 export const BlockEditorFragment = gql`
   ${allFragments}
   ${LayoutSettingsFragment}
@@ -30,6 +39,7 @@ export const BlockEditorFragment = gql`
       parentClientId
       ...LayoutSettings
       ${blockSelections}
+      ${coreTextSelections}
     }
   }
 `;

@@ -1,4 +1,5 @@
 import { getLayoutProps } from '@/helpers';
+import { InlineText } from '@/components/InlineText';
 import styles from './Heading.module.css';
 
 export function HeadingView({
@@ -10,10 +11,11 @@ export function HeadingView({
     isChild,
     blockSlug,
     getImageProps = null,
+    inlineEdit = null,
 }) {
     const layoutProps = getLayoutProps(layoutOptions || {}, isChild, blockSlug, getImageProps);
 
-    const Tag = tag ? `${tag}` : `${h2}`;
+    const Tag = tag || 'h2';
     let classNames = [...layoutProps.classNames];
 
     if (align && (styles[align] ?? null)) {
@@ -25,11 +27,15 @@ export function HeadingView({
     }
 
     return (
-        <Tag
+        <InlineText
+            as={Tag}
+            name="heading"
+            html={heading}
+            inlineEdit={inlineEdit}
+            placeholder="Heading"
             {...layoutProps.attributes}
             style={layoutProps.styles}
             className={classNames.join(' ')}
-            dangerouslySetInnerHTML={{ __html: heading }}
         />
     );
 }
