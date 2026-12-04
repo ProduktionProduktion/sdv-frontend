@@ -15,6 +15,8 @@ export const BlocksComponentMap = ({ data: { editorBlocks } }) => {
     );
 };
 
+const isCoreBlock = (block) => block?.__typename?.startsWith('Core') ?? false;
+
 export const blockRenderer = (
     { __typename: acfTypeName = null, clientId, layoutOptions = null, ...restProps },
     index,
@@ -33,7 +35,10 @@ export const blockRenderer = (
 
         const blockSlug = ComponentName.toLowerCase();
         const { __typename = null, ...blockProps } = restProps[blockSlug] || {};
-        const children = restProps.children || [];
+        const allChildren = restProps.children || [];
+        // Core text blocks (only allowed inside the Text module) are passed to their parent as HTML
+        const coreChildren = allChildren.filter(isCoreBlock);
+        const children = allChildren.filter((child) => !isCoreBlock(child));
 
         // Prevent circular references
         const blockId = restProps.clientId || restProps.id;
@@ -56,6 +61,13 @@ export const blockRenderer = (
             layoutOptions,
             isChild,
             ...blockProps,
+            innerHtml: coreChildren.length
+                ? coreChildren
+                      .map((child) => child.renderedHtml ?? '')
+                      // Skip empty blocks, e.g. the starting paragraph left in a block that only has legacy content
+                      .filter((html) => html.replace(/<[^>]*>|&nbsp;|\s/g, ''))
+                      .join('')
+                : null,
             children: children.map((child, childIndex) =>
                 blockRenderer(child, childIndex, true, `${keyPrefix}${ComponentName}-`, newRenderedIds),
             ),
