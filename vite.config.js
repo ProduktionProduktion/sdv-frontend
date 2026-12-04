@@ -2,6 +2,7 @@ import { defineConfig, loadEnv, runnerImport } from 'vite';
 import { fileURLToPath, URL } from 'node:url';
 import esbuild from 'rollup-plugin-esbuild';
 import { fontsExport } from './cms/fontsExport.mjs';
+import { colorsExport } from './cms/colorsExport.mjs';
 
 const alias = { '@': fileURLToPath(new URL('./', import.meta.url)) };
 const jsx = () => esbuild({ loader: 'jsx', jsx: 'automatic', jsxImportSource: 'react' });
@@ -71,6 +72,7 @@ export default defineConfig(({ mode }) => {
         },
         plugins: [
             graphqlExport(`${env.CMS_COMPONENTS_OUTPUT_PATH}/graphql/blocks`),
+            colorsExport({ entry: './styles/variables.css', outDir }),
             fontsExport({
                 entry: './helpers/fonts.js',
                 outDir,
