@@ -12,19 +12,11 @@ function getLuminance(color) {
     return (r + g + b) / (255 * 3);
 }
 
-export function Button({
-    link,
-    color,
-    size,
-    style,
-    classNames = { button: 'button', outline: 'outline', solid: 'solid', sm: 'sm', lg: 'lg' },
-    LinkComponent = 'a',
-}) {
+export function Button({ link, color, size, style, LinkComponent = 'a' }) {
     const buttonSize = first(size);
     const buttonStyle = first(style) || 'outline';
     const luminance = getLuminance(color);
-    // const className = [classNames.button, classNames[buttonStyle], buttonSize !== 'default' && classNames[buttonSize]]
-    const className = ['button', buttonStyle, buttonSize !== 'default' && buttonSize].filter(Boolean).join(' ');
+    const className = ['btn', buttonStyle, buttonSize !== 'default' && buttonSize].filter(Boolean).join(' ');
     const inlineStyles = {
         ...(color && { '--btn-color': color }),
         ...(luminance !== null && { '--btn-text-color': luminance < 0.5 ? 'var(--background)' : 'var(--foreground)' }),

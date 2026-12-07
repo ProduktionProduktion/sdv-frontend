@@ -4,7 +4,7 @@
     gap: var(--spacer-sm);
 }
 
-:global(.button) {
+:global(.btn) {
     --btn-color: var(--foreground);
     --btn-text-color: var(--background);
     --btn-padding-y: 0.5em;

@@ -25,7 +25,7 @@ const getDateParts = (date) =>
 const getEventButton = (eventLink, eventPermalink, hideButton = true, eventTitle, LinkComponent, props = {}) => {
     if (hideButton || (!eventLink && !eventPermalink)) return null;
 
-    const { className = 'button outline', ...restProps } = props;
+    const { className = 'btn outline', ...restProps } = props;
     const buttonUrl = eventLink?.url || eventPermalink;
     const buttonProps = {
         href: buttonUrl,

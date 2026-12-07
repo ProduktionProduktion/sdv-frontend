@@ -121,7 +121,7 @@
                 padding-top: var(--event-item-gap);
             }
 
-            :global(.button) {
+            :global(.btn) {
                 --btn-color: var(--background);
                 max-width: 100%;
             }
